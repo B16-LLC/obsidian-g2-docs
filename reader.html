@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reader · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/reader.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html">Install and sync</a><a href="companion.html">Desktop preview</a><a href="setup.html">Other setups</a><a href="reader.html" aria-current="page">Reader</a><a href="graph.html">Graph</a><a href="widgets.html">Dashboard</a><a href="privacy.html">Privacy</a><a href="troubleshooting.html">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="reader">Reader</h1>
+<p>Reader follows the folder structure of your vault. Folders come first, with indentation showing each level. The filled marker shows the current row.</p>
+<p><img alt="Two expanded folders with Coastal Walk selected." src="assets/tree.png" />
+<em>Open folders have a downward triangle. A right-facing triangle marks a closed folder.</em></p>
+<h2 id="switch-views">Switch views</h2>
+<p>In the installed app, tap <strong>Files</strong>, <strong>Graph</strong>, <strong>Pin</strong>, <strong>Canvas</strong> or <strong>Search</strong> on your phone. On <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a>, tap once, then long press to open the <a href="https://hub.evenrealities.com/docs/build/contextual-menu">glasses menu</a>. Select a view. <strong>Folders</strong> goes directly to the folder graph. These views all work in Obsidian G2 without installing extra Dashboard apps.</p>
+<p><img alt="The installed app shows the five views with the sample graph selected." class="phone" src="assets/views.png" />
+<em>Choose Graph and swipe to move the ring. The selected name appears on the glasses.</em></p>
+<ul>
+<li><strong>Files</strong> opens the full folder tree. <a href="graph.html">Graph</a> lets you move through links and folders.</li>
+<li><strong>Pin</strong> lets you choose a note on the phone, or scroll and tap on the glasses to pin one. Choose the beginning, unfinished tasks or a unique heading on the phone. Tap the pin to read the whole note. <strong>Unpin</strong> removes the selection.</li>
+<li><strong>Canvas</strong> opens the iPhone file picker. Choose a .canvas file up to 4 MiB with up to 32 shared file cards and 64 connections. Swipe to change cards and tap to read. Double-tap returns to the board. Choose the board again after rearranging it.</li>
+<li><strong>Search</strong> matches titles, folders and note text. Type on your phone or <a href="#voice-search">speak a query</a>. Swipe through results and tap to read. Double-tap to return, then double-tap again to clear the query.</li>
+</ul>
+<p>Pin and Canvas remember selections on this phone. <a href="widgets.html">Dashboard cards</a> have their own settings.</p>
+<h2 id="voice-search">Voice search</h2>
+<ol>
+<li>Keep <strong>Obsidian G2 Sync.exe</strong> version 0.4.4 or newer open on Windows with both devices connected to Tailscale. Select <strong>My vault</strong>.</li>
+<li>Select <strong>Voice search</strong> on the glasses or <strong>Search</strong> on the phone. Tap on the glasses or choose <strong>Talk</strong>. Allow <strong>G2 microphone</strong> access when prompted.</li>
+<li>Wait for <strong>Listening</strong>, then say a short English phrase. Tap again to search, or double-tap while recording to cancel. Recording ends after 10 seconds.</li>
+<li>The paired PC transcribes locally. Review the query on your phone and edit it if needed. You can type without microphone access or an active PC connection.</li>
+</ol>
+<p><img alt="Sample results for weather forecast with the Talk button beside the search field." class="phone" src="assets/voice-search.png" />
+<em>Tap a result on the phone or swipe and tap on the glasses.</em></p>
+<p><a href="privacy.html#voice-search">How audio is handled</a></p>
+<h2 id="move-and-read">Move and read</h2>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>In the tree</th>
+<th>In an open note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swipe up or down</td>
+<td>Move one entry</td>
+<td>Move three lines, keeping five in view</td>
+</tr>
+<tr>
+<td>Tap</td>
+<td>Toggle a folder or open a note</td>
+<td>Show or hide the gesture reminder</td>
+</tr>
+<tr>
+<td>Double-tap</td>
+<td>Collapse the open folder, move up, or ask to exit at the root</td>
+<td>Return to the same file</td>
+</tr>
+</tbody>
+</table>
+<p>Touch a visible row on the phone to expand a folder or open a file directly. The phone also offers <strong>Back</strong>, <strong>Up</strong>, <strong>Down</strong> and <strong>Tap</strong>. Reopening a note in the same session restores its position. Switching libraries clears the session. Empty folders disappear from the tree.</p>
+<h2 id="find-a-note-from-the-phone">Find a note from the phone</h2>
+<p>Type in <strong>Find a note</strong> to match a title or folder. If several files have the same title, check the paths. In <strong>My vault</strong>, choose <strong>Search note text too</strong> to include bodies. The search accepts up to 20 words and returns up to 30 matches. Open one and double-tap to see its place in the tree.</p>
+<h2 id="read-markdown">Read Markdown</h2>
+<p>The glasses display eight rows and a progress indicator. Words wrap at the measured screen width. Long, unbroken strings split across lines. Open <strong>Markdown Guide</strong> under <strong>Sample notes</strong> to try tasks, headings and callouts.</p>
+<p><img alt="A heading, completed and open tasks and a tip in Markdown Guide." src="assets/markdown.png" /></p>
+<p>Reader skips opening metadata and a repeated first title. It keeps list depth, quotations, code, labeled table cells and link text readable. Links and attachments stay inactive. Use <a href="graph.html">Graph</a> to follow a note connection. Mermaid fences display as source text. Checkboxes show their saved state and cannot be changed here.</p>
+<p>When you open a note from Graph, <a href="graph.html#change-the-page-title">Page title</a> also controls that reading view. Standalone Reader keeps its own header.</p></article>
+      <div class="pager">
+        <a href="setup.html" rel="prev">← Other setups</a>
+        <a href="graph.html" rel="next">Graph →</a>
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Install and sync · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/install.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html" aria-current="page">Install and sync</a><a href="companion.html">Desktop preview</a><a href="setup.html">Other setups</a><a href="reader.html">Reader</a><a href="graph.html">Graph</a><a href="widgets.html">Dashboard</a><a href="privacy.html">Privacy</a><a href="troubleshooting.html">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="install-and-sync">Install and sync</h1>
+<p>Install <strong>Obsidian G2</strong> on <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a> and pair your iPhone with your Windows PC once. The installed app keeps a read-only copy of your notes. It works offline between updates.</p>
+<h2 id="install-on-iphone">Install on iPhone</h2>
+<p>This beta is available only to the approved testing account. The Windows companion comes in a private Windows x64 ZIP. Extract the entire ZIP to a folder on your PC before opening either app. The included <strong>Guide/index.html</strong> also works offline.</p>
+<ol>
+<li>Connect your glasses and open <strong>Me → Beta tester</strong> in the Even Realities app.</li>
+<li>Find <strong>Obsidian G2</strong>. Update or install version <strong>0.4.6</strong>. If you only see <strong>Import vault</strong>, check the installed version.</li>
+<li>Open <strong>Obsidian G2</strong> on the phone to set up your vault. After setup you can launch it from the glasses menu.</li>
+</ol>
+<p>If the beta is missing or expired, check that the build has the <strong>Beta</strong> tag and your testing group entry is <strong>Active</strong>. Accept the email invitation if your entry shows <strong>Invited</strong>. See <a href="https://hub.evenrealities.com/docs/test/beta-testing">Even Hub beta testing</a>.</p>
+<h2 id="update-a-paired-iphone">Update a paired iPhone</h2>
+<p>Choose <strong>Update</strong> in the existing beta and leave the app installed. Keep <strong>Obsidian G2 Sync.exe</strong> running on your PC, then open <strong>Obsidian G2</strong> on your phone. Check for <strong>Automatic sync</strong> and the note count. An empty phone cache triggers a fresh download. <strong>Waiting for desktop</strong> means the app will retry on its own.</p>
+<p>Version 0.4.6 saves an existing pairing the first time you open it. If Even already cleared the older pairing, <a href="#pair-once">pair once</a> to set it up. Wait for any pairing save warning to disappear before installing another update. You can keep using the same Windows companion.</p>
+<h2 id="pair-once">Pair once</h2>
+<p>Use the same personal Tailscale account on the PC and iPhone. This beta connects to the PC named in its network permission. Leave both devices connected to Tailscale for updates.</p>
+<ol>
+<li>Open <strong>Obsidian G2 Sync.exe</strong> on Windows. Check that <strong>Tailscale</strong> and <strong>Automatic sync</strong> are selected. Click <strong>Choose vault and show pairing QR</strong>.</li>
+<li>Select the folder containing <code>.obsidian</code>. Check the count and <strong>Review shared notes</strong>. This shares eligible Markdown across the whole vault, including future additions. <a href="privacy.html#what-is-shared">Private tags and other exclusions</a> apply before transfer.</li>
+<li>In the installed app on the iPhone, expand <strong>Connect your vault</strong> or <strong>My offline vault</strong>. Tap <strong>Scan pairing QR</strong>. Allow Camera and Network access, take a photo of the entire code and accept it. A code works once and expires after five minutes.</li>
+<li>Look for <strong>Automatic sync</strong> and the note count. Open a note in <strong>My vault</strong>. To test, edit a sentence in Obsidian and save. Keep the companion and the phone app open for about a minute.</li>
+</ol>
+<p><img alt="Windows companion with Tailscale and Automatic sync selected on an example PC." class="desktop" src="assets/sync-desktop.png" />
+<em>Choose the vault root. Your Tailscale address will differ.</em></p>
+<p><img alt="Phone connection panel with Scan pairing QR and the optional offline import." class="phone" src="assets/import.png" />
+<em>Use the scanner inside the installed app. If the camera does not open, take a picture and use <strong>Choose QR photo</strong> within five minutes. Delete it afterward.</em></p>
+<h2 id="refresh-or-remove-a-copy">Refresh or remove a copy</h2>
+<p>Keep the PC awake and the companion open. <strong>PC scan</strong> shows the last desktop check. <strong>Phone confirmed current copy</strong> appears when the paired app reports the current saved revision. An older phone time means the last check was earlier. The PC checks for changes every 20 seconds. The phone checks on launch, on return and about every 15 seconds while active. <a href="https://hub.evenrealities.com/docs/build/background-lifecycle">iOS may suspend an app in the background</a>. Reopen it to catch up. For a faster check, choose <strong>Check for changes now</strong> on the PC and then <strong>Sync now</strong> on the phone.</p>
+<ul>
+<li><strong>Pause and resume.</strong> Select <strong>Pause sync</strong> or close the companion. Reopen <strong>Obsidian G2 Sync.exe</strong> to resume the same vault and phone. You can still read your last saved copy while disconnected.</li>
+<li><strong>Remove a note.</strong> Deleted and newly private notes disappear after the next successful sync, even if the vault becomes empty. An offline phone still holds its last copy. Check the title is gone from the tree and search.</li>
+<li><strong>Disconnect.</strong> Expand <strong>Automatic sync</strong> on the phone. Tap <strong>Disconnect and remove copy</strong>, then confirm. On the PC, pause sync and choose <strong>Forget paired phone</strong>. Do both steps before changing phones or vaults. The original files are untouched.</li>
+</ul>
+<h2 id="optional-offline-transfer">Optional offline transfer</h2>
+<p>For a one-time copy, select <strong>Installed app</strong> in the companion, choose the vault and scan its transfer QR using iPhone Camera. Open in Safari, tap <strong>Prepare my copy</strong>, then <strong>Save vault file</strong>. In the installed app choose <strong>Import vault</strong> and select the JSON file. Delete the readable download and any backups when finished. A manual copy needs another import after edits or new private tags. Use <strong>Remove from phone</strong> twice to clear it.</p>
+<p>The phone export limit is 48 MiB including the graph. Device storage can be smaller. Check <a href="privacy.html">privacy and storage</a> before sharing sensitive content.</p>
+<h2 id="publish-to-your-own-account">Publish to your own account</h2>
+<p>For developers building a personal beta, enable <a href="https://tailscale.com/docs/how-to/set-up-https-certificates">Tailscale HTTPS</a> on the chosen PC. The certificate hostname enters public certificate logs. <a href="https://hub.evenrealities.com/docs/build/networking">Even Hub networking</a> requires an exact HTTPS origin. A PC name change needs an updated package.</p>
+<p>On Windows with Node.js 24, run <code>npm ci</code> and <code>npm run pack:beta</code>. Check the generated manifest, icon and app under <code>.local/beta</code>. The personal package includes the PC hostname and sample notes. Keep it private. Run <code>npm run publish:beta</code> to publish to your own beta account. Sign in through the official CLI and verify the testing group. The script checks the account and channel before uploading. Accept the invitation if this is your first installation.</p>
+<p>The installed app includes Reader, Graph, Folders and the <a href="widgets.html">Files widget</a>. Additional independent cards use separate apps.</p></article>
+      <div class="pager">
+        <a href="index.html" rel="prev">← Start here</a>
+        <a href="companion.html" rel="next">Desktop preview →</a>
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

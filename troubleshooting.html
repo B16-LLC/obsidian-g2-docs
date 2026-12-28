@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Troubleshooting · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/troubleshooting.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html">Install and sync</a><a href="companion.html">Desktop preview</a><a href="setup.html">Other setups</a><a href="reader.html">Reader</a><a href="graph.html">Graph</a><a href="widgets.html">Dashboard</a><a href="privacy.html">Privacy</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="troubleshooting">Troubleshooting</h1>
+<p>If your installed beta is missing or expired, check <a href="install.html#install-on-iphone">Install on iPhone</a>. If you see only <strong>Import vault</strong>, update to 0.4.6.</p>
+<h2 id="after-an-app-update">After an app update</h2>
+<ul>
+<li><strong>Checking saved pairing…</strong> Keep the app open while Even loads its settings. Tap <strong>Check again</strong> to retry. If the app reports that a save is pending, reopen it in Even Hub and let that warning clear.</li>
+<li><strong>Waiting for desktop</strong> Keep the companion open on your original PC and connect Tailscale on both devices. Tap <strong>Sync now</strong> or wait for the automatic retry. An empty cache needs a fresh download.</li>
+<li><strong>Connect your vault</strong> If the app no longer has a pairing after that check, use the <a href="install.html#pair-once">one-time setup</a>. This can happen on the first upgrade from 0.4.5, after an uninstall or if all phone storage was cleared. If Windows still shows a paired phone, pause sync and select <strong>Forget paired phone</strong> before generating a new QR.</li>
+</ul>
+<h2 id="graph-leaves-the-glasses-on-the-previous-screen">Graph leaves the glasses on the previous screen</h2>
+<p>Update the installed beta to <strong>0.4.6</strong>. Close the previous session with the glasses system menu, reopen Obsidian G2, then choose <strong>Graph</strong> in the app. Wait for the image and title before swiping. If the phone reports a failed display update, tap <strong>Refresh</strong>. No new pairing is needed to change views.</p>
+<h2 id="voice-search-is-unavailable">Voice search is unavailable</h2>
+<p>Use <strong>My vault → Search</strong> in the installed app with the updated Windows companion running. Allow the G2 microphone, keep Tailscale connected and wait for <strong>Listening</strong> before speaking. For best results, use a short English query. Type in Search when offline. The separate Voice card shows status only.</p>
+<h2 id="automatic-sync-is-offline">Automatic sync is offline</h2>
+<ul>
+<li>If Tailscale is missing, open the Windows Tailscale client, connect and choose <strong>Refresh</strong> in <strong>Automatic sync</strong>. Use the same personal account on the iPhone and PC. This version recognizes the Windows Tailscale adapter even when its network mask is /32.</li>
+<li>Open <strong>Obsidian G2 Sync.exe</strong> on the original PC. Check the host in the Network permission, then reopen the iPhone app and tap <strong>Sync now</strong>. Leave the PC awake. Renaming that computer requires a new beta package.</li>
+<li>If another service uses Tailscale Serve, review its configuration. The companion leaves existing routes alone.</li>
+<li>If the code expired, select <strong>New pairing QR</strong> or choose the vault again. If the PC already shows a pairing and the phone lost its settings, pause sync, choose <strong>Forget paired phone</strong> and <a href="install.html#pair-once">pair again</a>.</li>
+</ul>
+<h2 id="temporary-preview">Temporary preview</h2>
+<p>For <strong>Obsidian G2.exe</strong>, begin with <a href="companion.html#if-pairing-stalls">desktop pairing checks</a>. Keep the companion open and the PC awake. The mirror, scheduled task and Dashboard checks below apply only if you use that separate setup.</p>
+<h2 id="the-developer-launcher-stops">The developer launcher stops</h2>
+<p>Extract the complete source first. Check <code>node --version</code> and <code>npm --version</code>. Node.js 24 is the recommended version. If first-run installation fails, check the npm registry connection and retry <code>npm start</code>. Use the actual loopback address printed by the launcher. Close an older simulator before launching another on automation port 9898. For a demo without downloads, open the separately supplied offline HTML.</p>
+<h2 id="my-updates-stopped-after-moving-the-project">My updates stopped after moving the project</h2>
+<p>Check the vault and destination in <strong>Shared folders</strong>. Moving to a different installation or changing the vault or mirror requires a new review. Pause the old task first. A failed first transfer leaves automatic sync off. If you see a successful receipt followed by a scheduling error, the mirror already has that copy. Check Task Scheduler and the old installation before enabling updates.</p>
+<h2 id="i-cannot-find-the-scanner">I cannot find the scanner</h2>
+<p>For a temporary preview, pair the glasses, sign in to <a href="https://hub.evenrealities.com/">Even Hub</a> with your phone account and restart the Even Realities app. Look for <strong>Prototype mode</strong> for Reader and Graph. For a card, use <strong>Profile → Developer hub → Widget preview</strong>. Check that your account has developer access and that the phone app is current.</p>
+<h2 id="no-widget-found">No widget found</h2>
+<p>For an installed beta, check <strong>Dashboard → Widgets → Add widget → Obsidian G2</strong> on the home screen after <a href="widgets.html#add-a-card">choosing a folder</a>. Version 0.4.2 had no installed card. Additional apps appear after individual installation. The developer QR scanner is only for temporary previews.</p>
+<h2 id="developer-qr-preview">Developer QR preview</h2>
+<p>Use <strong>Prototype mode</strong> with a desktop code. For a mirror, exit the old preview and regenerate the private codes with <code>npm.cmd run qr</code> after deployment. Use the matching <a href="widgets.html#add-a-card">card image</a> with Tailscale online. A sample dev server is a browser demo and does not serve a configured private project.</p>
+<h2 id="the-card-asks-me-to-enable-recent-notes">The card asks me to enable recent notes</h2>
+<p>Allow the network permission for G2 Graph, choose <strong>My vault</strong>, open settings and tap <strong>Use recent edits</strong>. Close settings and refresh. Check that the library contains connected notes. The Dashboard picture has no labels or interactive controls.</p>
+<h2 id="graph-freezes-or-goes-blank">Graph freezes or goes blank</h2>
+<ol>
+<li>Check the status below the phone preview. Wait for the current transfer. <strong>Frame accepted</strong> reports a response from the SDK and cannot confirm what physically appeared on the lenses.</li>
+<li>If an update failed, use the refresh button once. If the screen remains blank, exit the preview on the phone and reconnect the glasses.</li>
+<li>For the mirror, reopen in Prototype mode with <code>.local/graph-1x.png</code>. Try the sample graph before returning to <strong>My vault</strong>. Note the version, scale and last action if it happens again. Avoid sharing screenshots of private content.</li>
+</ol>
+<h2 id="a-note-is-missing-or-outdated">A note is missing or outdated</h2>
+<p>On the PC, select <strong>Check for changes now</strong>, check <strong>Review shared notes</strong> and wait for the active phone to refresh. For a mirror, confirm the selected library. Review <strong>Shared folders.cmd</strong>, its preview, exclusions and the time of the last successful push. Verify the Windows computer is awake, signed in and online. Check for a successful receipt from <strong>Sync once</strong> or <strong>Sync and keep updated</strong>, then refresh the phone. Check <a href="privacy.html#what-is-shared">privacy and size limits</a> before changing the selection.</p>
+<h2 id="nothing-loads-after-locking-the-phone">Nothing loads after locking the phone</h2>
+<p>Return to the host app and reopen the session. QR testing can stop when iOS backgrounds the preview. Locked-phone behavior needs a separate <a href="https://hub.evenrealities.com/docs/ship/app-submission">Even Hub beta test</a>.</p>
+<h2 id="the-title-disappeared">The title disappeared</h2>
+<p>Open <strong>Page title</strong> beside <strong>Folders</strong>, enable the title and select <strong>Top</strong> and <strong>Center</strong>. A graph with no selected neighbor can have an empty title. The static Graph card always omits text.</p></article>
+      <div class="pager">
+        <a href="privacy.html" rel="prev">← Privacy</a>
+        
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

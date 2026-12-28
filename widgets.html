@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/widgets.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html">Install and sync</a><a href="companion.html">Desktop preview</a><a href="setup.html">Other setups</a><a href="reader.html">Reader</a><a href="graph.html">Graph</a><a href="widgets.html" aria-current="page">Dashboard</a><a href="privacy.html">Privacy</a><a href="troubleshooting.html">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="dashboard">Dashboard</h1>
+<p><strong>Looking for the views inside Obsidian G2?</strong> Use <a href="reader.html#switch-views">Files, Graph, Pin, Canvas and Search</a> in the main app. The steps below are only for adding cards to the Even Realities Dashboard.</p>
+<p>The installed <strong>Obsidian G2</strong> app includes the Files widget from version <strong>0.4.3</strong>. The folder preview comes directly from your paired Windows companion. You can leave the phone reader closed while the Even Realities app is running.</p>
+<h2 id="add-a-card">Add a card</h2>
+<ol>
+<li>On iPhone, open <strong>Me → Beta tester → Obsidian G2</strong> and install the latest beta. Use the same account as before. <a href="install.html#update-a-paired-iphone">Update in place</a> to keep your pairing and restore the vault if needed.</li>
+<li>Open <strong>Obsidian G2 Sync.exe</strong> on Windows. Keep it open and connect both devices to Tailscale. <a href="install.html#pair-once">Pair once</a> if needed.</li>
+<li>Open <strong>Obsidian G2 → Dashboard widgets → Files</strong> on the phone. Choose <strong>My vault</strong> or a folder and tap <strong>Show folder</strong>.</li>
+<li>From the Even Realities app’s home screen, open <strong>Dashboard</strong>. Enable <strong>Widgets</strong>, tap the widgets card and choose <strong>Add widget → Obsidian G2</strong>. If all five slots are occupied, make room for the new card. See <a href="https://support.evenrealities.com/hc/en-us/articles/14269247458319-Dashboard">Dashboard controls</a>.</li>
+<li>Allow Network access. Give the card a minute to replace the sample. In the desktop window, look for the widget check time. On <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a>, tap the card to expand it. Use Reader to navigate and open a file.</li>
+</ol>
+<p><img alt="Files settings in the installed app with a sample folder selected." class="phone" src="assets/dashboard.png" />
+<em>Save the folder in the installed app, then add Obsidian G2 on the Dashboard.</em></p>
+<h2 id="other-installed-cards">Other installed cards</h2>
+<p><a href="https://hub.evenrealities.com/docs/build/widgets">Even Hub</a> supports one independent widget per installed app. Extra card apps must be available in your testing group and installed separately. Configure them in the main <strong>Obsidian G2 → Dashboard widgets</strong> panel. You do not need to pair your vault again.</p>
+<table>
+<thead>
+<tr>
+<th>Installed app</th>
+<th>Card</th>
+<th>Setting in Obsidian G2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obsidian G2</td>
+<td>Files</td>
+<td>Choose the vault root or a folder, then <strong>Show folder</strong>. Folders appear first.</td>
+</tr>
+<tr>
+<td>G2 Graph</td>
+<td>Graph</td>
+<td>Select <strong>Use recent edits</strong> for a compact diagram of current connections.</td>
+</tr>
+<tr>
+<td>G2 Pin</td>
+<td>Pinned note</td>
+<td>Choose the note, then its beginning, unfinished tasks or a unique heading. Select <strong>Pin note</strong>.</td>
+</tr>
+<tr>
+<td>G2 Canvas</td>
+<td>Canvas</td>
+<td>Choose a .canvas file up to 4 MiB, then <strong>Save overview</strong>. Only shared file cards and their connecting lines are used.</td>
+</tr>
+<tr>
+<td>G2 Voice</td>
+<td>Voice</td>
+<td>Status only. Use <a href="reader.html#voice-search">Voice search</a> in Obsidian G2 to speak.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="refresh-or-remove-a-widget">Refresh or remove a widget</h2>
+<p>The phone requests configured cards once a minute while the Even Realities app is running and a card is on the Dashboard. The PC renders from the latest filtered scan. Preview data can remain visible on the glasses while disconnected. Select <strong>Clear card</strong> while connected, wait for a successful refresh and remove the widget in the Even Realities app. Before changing phones, clear the cards, <a href="install.html#refresh-or-remove-a-copy">remove the phone copy</a> and forget the pairing on the PC.</p>
+<p>If the widget is missing, verify the installed version, active tester account, Dashboard switch and free slots. If it shows setup or sample data, reselect the target and save it with Tailscale connected. A removed or private note can invalidate a selection. Canvas stores up to 32 shared note IDs with geometry and 64 connections. Reselect a board after moving cards.</p>
+<h2 id="developer-preview-with-a-mirror">Developer preview with a mirror</h2>
+<p>The separate <a href="setup.html#connect-a-private-vault">Linux mirror</a> supports temporary Widget preview projects. These instructions apply only to that preview.</p>
+<ol>
+<li>With the mirror connected, open <strong>Even Hub → Profile → Developer hub → Widget preview</strong> on your phone. Open <strong>Show QR.cmd</strong> on Windows. Choose an item under <strong>Add a Dashboard card</strong>, then scan the displayed code. The file names below are an alternative.</li>
+<li>Grant the requested network access for your mirror. Open the project settings and configure <strong>My vault</strong> as described below.</li>
+<li>Close settings, reload the preview and check <strong>Card</strong> and <strong>Expanded</strong>. Then add it to the Dashboard.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>QR image</th>
+<th>What to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G2 Files</td>
+<td><code>tree.png</code></td>
+<td>Choose a folder or the vault root, then <strong>Use folder</strong>. The first six immediate entries appear, folders first.</td>
+</tr>
+<tr>
+<td>G2 Pin</td>
+<td><code>pin.png</code></td>
+<td>Open a note. Choose its beginning, unfinished tasks or a unique heading. Tap <strong>Use open note</strong>.</td>
+</tr>
+<tr>
+<td>G2 Graph</td>
+<td><code>graph.png</code></td>
+<td>Choose <strong>Use recent edits</strong> for a static diagram without labels. Use <a href="graph.html">Graph</a> for interactive navigation.</td>
+</tr>
+<tr>
+<td>G2 Canvas</td>
+<td><code>canvas.png</code></td>
+<td>Choose a .canvas file up to 4 MiB on the phone and tap <strong>Save overview</strong>.</td>
+</tr>
+<tr>
+<td>G2 Voice</td>
+<td><code>voice.png</code></td>
+<td>Displays microphone status only. Use <a href="reader.html#find-a-note-from-the-phone">typed search</a> for now.</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>Preview a folder</strong> to see the Files code. Settings belong to each project URL. If you change the code you use for Files, choose the folder again. Dashboard taps expand a card. To open a file, scan that project in Prototype mode and navigate from the saved folder.</p>
+<h2 id="what-changes-after-sync">What changes after sync</h2>
+<p>Files and Pin use the latest successful snapshot. Renaming a file, removing it from sync or duplicating a pinned heading can invalidate the selection. Open settings and choose it again.</p>
+<p>Canvas stores IDs, positions and edges for up to 32 eligible file cards and 64 connections. Free-text cards and web links stay out. Select the board again after moving cards. The whole board never needs to enter the mirror.</p>
+<p>In this legacy preview, the phone checks for updates every five minutes while the app is running and the card is on the Dashboard. A failed refresh can leave an old preview visible. Use <strong>Clear card</strong>, verify a successful refresh and remove the card from the Dashboard if you no longer want it. Switching the app to Sample notes leaves configured cards in place.</p>
+<p>See the <a href="https://hub.evenrealities.com/docs/build/widgets">Even Hub widget guide</a> for the host’s Dashboard controls.</p></article>
+      <div class="pager">
+        <a href="graph.html" rel="prev">← Graph</a>
+        <a href="privacy.html" rel="next">Privacy →</a>
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

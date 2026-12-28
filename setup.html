@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Other setups · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/setup.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html">Install and sync</a><a href="companion.html">Desktop preview</a><a href="setup.html" aria-current="page">Other setups</a><a href="reader.html">Reader</a><a href="graph.html">Graph</a><a href="widgets.html">Dashboard</a><a href="privacy.html">Privacy</a><a href="troubleshooting.html">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="other-setups">Other setups</h1>
+<p>For your own vault on Windows, <a href="companion.html">connect directly from your PC</a>. This page covers the offline sample, development tools and the optional Linux mirror for Dashboard cards.</p>
+<h2 id="try-the-sample-library">Try the sample library</h2>
+<p>If you received <strong>Try Obsidian G2.html</strong>, open it in a desktop browser. It contains everything needed to try Reader, Graph and Folders offline. It cannot connect to a real vault.</p>
+<h3 id="start-developing">Start developing</h3>
+<p>Clone the <a href="https://github.com/B16-LLC/obsidian-g2">B16 source repository</a> with an authorized GitHub account or extract the source ZIP. With Node.js 24 installed, open <strong>Start development.cmd</strong> on Windows or run this command from the project folder.</p>
+<pre><code class="language-shell">npm start
+</code></pre>
+<p>The first launch installs the locked dependencies. A later launch reuses the installed tools. Your browser opens directly into sample Reader. Select <strong>Notebook</strong>, then <strong>Field Notes</strong>, then <strong>Coastal Walk</strong>. Try <strong>Graph</strong> and <strong>Folders</strong> at the top. Use the arrow keys to move, Enter to tap and Escape to go back. You can also click a visible row.</p>
+<p>Only the local computer can reach the preview. If the browser doesn't open, use the address printed in the terminal. The launcher normally uses port 5173 and picks another port if needed. Stop it with Ctrl+C.</p>
+<table>
+<thead>
+<tr>
+<th>To do this</th>
+<th>Run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the sample Graph directly</td>
+<td><code>npm start -- --graph</code></td>
+</tr>
+<tr>
+<td>Start the server and Even Hub simulator together</td>
+<td><code>npm start -- --sim</code></td>
+</tr>
+<tr>
+<td>Launch the simulator in Graph</td>
+<td><code>npm start -- --sim --graph</code></td>
+</tr>
+<tr>
+<td>Build the portable HTML after setup</td>
+<td><code>npm run demo</code>, then open <code>.local/Try Obsidian G2.html</code></td>
+</tr>
+</tbody>
+</table>
+<p>To develop the <a href="companion.html">desktop companion</a>, install Python 3.12 with Tk in addition to Node.js 24. Run <code>npm run companion</code> or open <strong>Connect my vault.cmd</strong>. The first build downloads locked dependencies. Run <code>npm run package:companion</code> to produce the portable Windows executable in <code>.local/windows</code>. The separate sample browser preview cannot install an app on the glasses.</p>
+<h2 id="open-on-iphone">Open on iPhone</h2>
+<p>These instructions are for the Linux mirror only. For a one-time desktop code, go to <a href="companion.html#on-your-iphone">On your iPhone</a>.</p>
+<ol>
+<li>Pair <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a> in the Even Realities app. Use app version 2.5.0 or later and connect Tailscale to the same personal network as the mirror.</li>
+<li>Sign in at <a href="https://hub.evenrealities.com/">Even Hub</a> with the same account. Fully close and reopen the phone app if the developer controls are missing.</li>
+<li>In Even Hub, open <strong>Prototype mode</strong> and its QR scanner. Open <strong>Show QR.cmd</strong> on Windows and choose the experience. Scan the code while the indicated scanner is open. For a Dashboard card, use <a href="widgets.html">Widget preview</a> instead.</li>
+<li>Allow the connection to your own mirror if prompted. Check <strong>My vault</strong> and the last sync time. To practice with the demo, switch to <strong>Sample notes</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>On the Windows computer</th>
+<th>On the glasses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read and browse notes</strong> or <code>.local/preview.png</code></td>
+<td>Reader with the folder list</td>
+</tr>
+<tr>
+<td><code>.local/graph.png</code></td>
+<td>Graph in Links, Compact 2×</td>
+</tr>
+<tr>
+<td><code>.local/graph-folders.png</code></td>
+<td>Graph in Folders</td>
+</tr>
+<tr>
+<td><code>.local/graph-1x.png</code></td>
+<td>Graph in Compact 1× for troubleshooting</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the phone session open while using Prototype mode. It does not add a permanent launcher. These codes contain a private network address. Generate them on your own machine after deployment.</p>
+<h2 id="connect-a-private-vault">Connect a private vault</h2>
+<p>This optional setup is for a single owner comfortable administering Windows and Linux. Your notes stay in Obsidian. The Windows publisher sends a <a href="privacy.html">filtered copy</a> to a Linux machine. Your phone retrieves that copy over Tailscale.</p>
+<h3 id="prepare-the-machines">Prepare the machines</h3>
+<ul>
+<li>On Windows, use a local Obsidian vault, Node.js 24, Python 3.12 with Tk, OpenSSH, PowerShell and Tailscale. Keep virtual files available offline.</li>
+<li>On Linux, provide Python 3 with venv, Node at <code>/usr/bin/node</code>, systemd, OpenSSH and Tailscale. Configure MagicDNS and HTTPS. The short hostname must match its Tailscale name and SSH alias. Use the same Tailscale owner on both machines and the phone.</li>
+<li>Verify the SSH host key independently and test noninteractive SSH. Review <code>deploy/install.sh</code> before proceeding. The installer requires noninteractive administrative access to install the service and its accounts, configure the publisher key and allocate HTTPS port 10443 with Tailscale Serve. Use a machine you control.</li>
+</ul>
+<h3 id="connect-the-linux-mirror">Connect the Linux mirror</h3>
+<ol>
+<li>Open <strong>Connect Linux mirror.cmd</strong>. The wizard checks the local tools, asks for the folder containing .obsidian and lists online Linux peers on your personal network. An existing setup reuses its configured vault and mirror.</li>
+<li>Select the verified mirror. The wizard checks SSH access and the remote hostname. Review the paths, host and installation details. Type <strong>INSTALL</strong> only when ready. The installer prepares the local tools and deploys the private service.</li>
+<li>The <strong>Shared folders</strong> window opens. Continue to <a href="#select-notes">Select notes</a>. The setup wizard does not publish notes or register an automatic task.</li>
+</ol>
+<p>To check local prerequisites only, run <code>powershell.exe -NoProfile -File windows/Setup.ps1 -CheckOnly</code>. If Windows blocks a downloaded script, inspect the source and follow your device’s application policy.</p>
+<h3 id="manual-setup-for-administrators">Manual setup for administrators</h3>
+<p>From the project root, replace the example hostname and path with your own. The vault root should contain the .obsidian folder. Do not commit those settings.</p>
+<pre><code class="language-powershell">npm.cmd ci
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r windows/requirements.txt
+New-Item -ItemType Directory -Force .local
+Set-Content .local/mirror-host 'g2-mirror' -Encoding ascii
+Set-Content .local/vault-root 'C:\Notes\ExampleVault' -Encoding utf8
+npm.cmd run deploy
+</code></pre>
+<p>Deployment builds the private preview, configures the mirror and generates local codes. It leaves an existing snapshot in place. Keep personal packages and codes out of shared folders.</p>
+<h3 id="select-notes">Select notes</h3>
+<ol>
+<li>Open <strong>Shared folders.cmd</strong> if the picker is closed. A new installation starts with automatic updates off. Select a small folder, then <strong>Refresh</strong>. <strong>Shared/G2</strong> starts selected only when it exists.</li>
+<li>Review the source, destination and note list. Selecting <strong>Entire vault (including root notes)</strong> includes future eligible additions. <strong>Deselect all</strong> only changes the preview.</li>
+<li>Select <strong>Sync once</strong> to replace the mirror after confirmation. Verify the successful count. Use <strong>Show QR codes</strong>, choose <strong>Read and browse notes</strong>, then <a href="#open-on-iphone">open on iPhone</a> and compare the sync count and time.</li>
+<li>For recurring updates, select <strong>Keep updated</strong> and <strong>Sync and keep updated</strong>. Only a successful transfer can enable the matching Windows task. Wait for <strong>Automatic updates active</strong>. The task runs at sign-in and every five minutes while signed in. If scheduling fails, check for a task from another checkout.</li>
+</ol>
+<p><strong>Pause updates</strong> leaves the published copy readable. <a href="privacy.html#clear-the-mirror">Clear mirror</a> removes that copy. If you move the project or change the configured vault or mirror, review the selection again. A previous installation may still have an active task. Pause it before switching to a new checkout.</p></article>
+      <div class="pager">
+        <a href="companion.html" rel="prev">← Desktop preview</a>
+        <a href="reader.html" rel="next">Reader →</a>
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

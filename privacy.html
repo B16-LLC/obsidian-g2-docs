@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/privacy.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html">Install and sync</a><a href="companion.html">Desktop preview</a><a href="setup.html">Other setups</a><a href="reader.html">Reader</a><a href="graph.html">Graph</a><a href="widgets.html">Dashboard</a><a href="privacy.html" aria-current="page">Privacy</a><a href="troubleshooting.html">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="privacy-and-storage">Privacy and storage</h1>
+<p>The <a href="install.html#refresh-or-remove-a-copy">installed beta</a> keeps a read-only copy on your phone. Private tags and deletions take effect after a successful sync. An offline phone can still show the last copy. A manual export needs a fresh import.</p>
+<h2 id="automatic-sync">Automatic sync</h2>
+<ul>
+<li>The PC runs <a href="https://tailscale.com/docs/features/tailscale-serve">Tailscale Serve</a> while the companion is sharing. The beta contains the computer's HTTPS hostname. <a href="https://tailscale.com/docs/how-to/set-up-https-certificates">Certificate logs</a> publicly record the hostname. The service requires your Tailscale identity and either a one-time code or a paired phone credential.</li>
+<li>The phone decodes the QR image locally. Keep the code private. The PC saves a verifier, account, host and vault location under <code>%LOCALAPPDATA%\ObsidianG2\automatic</code>. It reads the eligible notes into memory.</li>
+<li>The phone saves the paired computer address and credential in <a href="https://hub.evenrealities.com/docs/build/background-lifecycle">Even’s app storage</a>. A local fallback uses Web Storage when available, otherwise the notes database. The latest filtered notes and saved views stay in that database. There is no additional app-level encryption. Protect the phone and its backups.</li>
+<li><strong>Disconnect and remove copy</strong> clears the phone pairing, its fallback and the cached vault. Let the app finish saving the change. <a href="https://hub.evenrealities.com/docs/reference/faq">Uninstalling or clearing app storage</a> can require a new scan.</li>
+<li>Pausing or forgetting a phone on the PC cannot erase an offline copy remotely. <a href="install.html#refresh-or-remove-a-copy">Remove the saved copy</a> on the phone. Remove downloaded files and any QR photos separately.</li>
+</ul>
+<h2 id="voice-search">Voice search</h2>
+<p>The installed app requests permission for the <a href="https://hub.evenrealities.com/docs/build/device-apis">glasses microphone</a>. Recording starts only when you tap to speak in Search. The Even Realities app delivers the audio to Obsidian G2 on the phone. Tap again or wait up to ten seconds to send it to your paired PC over authenticated Tailscale HTTPS. Double-tap during recording to discard it.</p>
+<p>The Windows companion uses the bundled <a href="https://alphacephei.com/vosk/models">Vosk US English model</a>. The companion processes the clip in memory without saving recordings, logging transcripts or contacting a speech service. It returns a short search phrase to your phone. Search runs against the current filtered copy there. Leaving Search clears the phrase. Pin and Canvas store only the selected IDs, view option and board geometry on the phone. Disconnecting and removing the copy clears them.</p>
+<h2 id="installed-widgets">Installed widgets</h2>
+<p>Only a paired Reader can change the selection. The PC stores a folder identifier, a note identifier and view, or projected Canvas IDs and geometry, plus the Tailscale phone address. Requests for an individual card are limited to the paired Tailscale account and saved phone address. The PC sends the selected preview through the native widget connection. The phone and glasses may retain it offline. The preview URL contains no note name, target, credential or query. Your Windows PC and its local processes must be trusted.</p>
+<p>Clear each card while online and verify the refresh before disconnecting. Removing the local phone copy while offline cannot reset saved selections on the PC. <strong>Forget paired phone</strong> removes the PC profile.</p>
+<h2 id="temporary-preview-and-mirror">Temporary preview and mirror</h2>
+<p>The <a href="companion.html">desktop companion</a> reads eligible files into memory while you share. The optional Linux mirror stores a separate copy on disk. Stopping one leaves the other unchanged.</p>
+<h2 id="desktop-companion">Desktop companion</h2>
+<p>These rules describe the temporary Prototype mode preview.</p>
+<ul>
+<li>A vault selection covers the entire vault under the rules below. Check <strong>Review shared notes</strong>. Anyone who sees the live QR can attempt to pair first. If the PC reports a pairing you did not initiate, press <strong>Stop sharing</strong> immediately.</li>
+<li>The companion listens on one selected local IPv4 address. It checks the caller’s subnet and the requested host. The one-use QR secret is in the URL fragment. It expires after five minutes and is exchanged for a tab-scoped key. The phone can keep that key in session storage to reload the page.</li>
+<li>The companion uses <a href="https://doc.libsodium.org/secret-key_cryptography/secretbox">NaCl authenticated encryption</a> for pairing, note paths, text, searches, results and status. The loader is delivered over plain HTTP. A person who can <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html">tamper with the connection</a> could replace the loader. Use only a trusted network.</li>
+<li>The app keeps its filtered library in memory, creates no permanent vault copy or saved QR and requests no microphone access. Displayed content is also processed by the Even Realities app. Activity can keep a session alive for up to eight hours. Thirty minutes without a request ends it sooner.</li>
+<li>Close the desktop window to stop serving. Close the phone preview and check the glasses for lingering content. There is no new sync task to remove.</li>
+</ul>
+<h2 id="what-is-shared">What is shared</h2>
+<p>Both Windows paths read eligible UTF-8 Markdown files. The desktop companion includes root notes and future eligible additions. The optional mirror also supports individual folders and their descendants. The tree shows parent names needed for navigation.</p>
+<ul>
+<li>Exclusions include hidden or system entries, dot paths, linked files, unsupported file types and ambiguous frontmatter.</li>
+<li>A <code>#private</code> tag in the text or a private entry in the frontmatter tags excludes the whole note. This is a conservative text check. A literal example of the tag can also exclude a note.</li>
+<li>Exclusion works per file. A quotation, title or link written into a different shared note can still reveal information from the excluded one. Review other notes separately.</li>
+<li>A note can be up to 4 MiB. A serialized snapshot can be up to 32 MiB. If a desktop scan fails, sharing stops. If a mirror update fails, the previous copy stays available.</li>
+</ul>
+<h2 id="where-data-goes">Where data goes</h2>
+<p>The following table applies to the optional Linux mirror.</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Stored or processed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Your original vault, local configuration and a separate publisher key. Settings and receipts are kept under the local app data folder in ObsidianG2.</td>
+</tr>
+<tr>
+<td>Linux mirror</td>
+<td>A replacement snapshot arrives by SSH. The service stores the current notes, paths and metadata in SQLite. File permissions restrict access. <strong>The database is unencrypted at rest.</strong></td>
+</tr>
+<tr>
+<td>Network</td>
+<td>The private app reads through Tailscale Serve over HTTPS. The mirror checks the configured owner identity. Administrators and local processes on that server are part of the trust boundary. Body searches send the query to the mirror.</td>
+</tr>
+<tr>
+<td>Phone and glasses</td>
+<td>The Even Realities app processes displayed notes. The project saves Graph preferences and card selections. Dashboard previews can outlast a connection. The reader keeps the current session in memory.</td>
+</tr>
+</tbody>
+</table>
+<p>The private build requests network access to fetch the library, search results and card data from its configured mirror. The mirror preview has no analytics or microphone capture. It cannot edit your vault. Attachments and remote Markdown content are never fetched by the renderer. Review the privacy terms of your phone app and network provider separately.</p>
+<h2 id="remove-a-note">Remove a note</h2>
+<p><strong>For the installed app</strong>, save the private tag in Obsidian and wait for a successful sync. Reopen the app and verify removal. If offline, remove the copy locally. For a manual transfer, import a replacement or clear the old copy.</p>
+<p><strong>For a temporary desktop preview</strong>, add the private tag, save, select <strong>Check for changes now</strong> and wait for the phone to refresh. Verify the title is gone from the tree and search. For immediate disconnection, stop sharing and close the phone preview.</p>
+<p><strong>On a Linux mirror</strong>, follow these steps.</p>
+<ol>
+<li>Add the private tag to the note in Obsidian, remove it from the selected scope or delete the file yourself.</li>
+<li>Use <strong>Sync once</strong> for manual sharing or <strong>Sync and keep updated</strong> to continue scheduled sharing. Check the successful timestamp. If no eligible notes remain, use <strong>Clear mirror</strong>.</li>
+<li>Refresh the phone app, close the old reading view and verify the note is absent from search and the tree. Clear and refresh any relevant cards. Check the glasses before sharing a screen.</li>
+</ol>
+<h2 id="clear-the-mirror">Clear the mirror</h2>
+<p>Open <strong>Shared folders.cmd</strong> and choose <strong>Clear mirror</strong>. Check the destination, confirm and verify a receipt of zero notes. This pauses automatic updates for this installation. Refresh or remove existing cards. The mirror must be online, but the source vault can be disconnected. The original vault is untouched.</p>
+<p>Disabling the task alone leaves the last snapshot readable. Clearing replaces the active library. Backups, previous device displays and disk recovery are separate concerns for the owner. For decommissioning and key revocation, see the project README.</p>
+<p>This page describes the single-owner preview. The server owner controls access and retention. A public service would need its own operator, support contact, deletion procedure and permission disclosure.</p>
+<h2 id="retire-an-installation">Retire an installation</h2>
+<p>These steps apply only to the Linux mirror.</p>
+<ol>
+<li>Clear and verify the mirror before removing access. Check both Dashboard sizes after clearing saved targets.</li>
+<li>In the old checkout, run <code>powershell.exe -NoProfile -File windows/SyncTask.ps1 -Action Remove</code> to remove the matching scheduled task. Pausing alone keeps the task registered but prevents it from publishing.</li>
+<li>Ask the mirror administrator to disable this installation’s HTTPS route and service and revoke its dedicated publishing key. Use the README’s <strong>Disable or roll back</strong> section to identify the exact service, key and port.</li>
+<li>Account for local codes, site-specific packages, app settings, server files and backups. Check for other installations using the same publisher key before removing credentials. The sample HTML can be deleted like any local document.</li>
+</ol></article>
+      <div class="pager">
+        <a href="widgets.html" rel="prev">← Dashboard</a>
+        <a href="troubleshooting.html" rel="next">Troubleshooting →</a>
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

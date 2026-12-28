@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 46" width="76" height="46" role="img" aria-label="B16">
+  <title>B16</title>
+  <!-- The five rows of the terminal wordmark on https://b16.dev/, one path per row. -->
+  <rect width="76" height="46" rx="7" fill="#000"/>
+  <g fill="#00ff00" shape-rendering="crispEdges">
+    <path d="M8 6h18v6h-18z M35 6h6v6h-6z M47 6h18v6h-18z"/>
+    <path d="M8 13h6v6h-6z M23 13h6v6h-6z M32 13h9v6h-9z M44 13h6v6h-6z"/>
+    <path d="M8 20h18v6h-18z M35 20h6v6h-6z M44 20h21v6h-21z"/>
+    <path d="M8 27h6v6h-6z M23 27h6v6h-6z M35 27h6v6h-6z M44 27h6v6h-6z M62 27h6v6h-6z"/>
+    <path d="M8 34h18v6h-18z M35 34h6v6h-6z M47 34h18v6h-18z"/>
+  </g>
+</svg>

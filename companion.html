@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Desktop preview · Obsidian G2</title>
+  <meta name="description" content="Browse, read and explore a private vault on Even Realities G2.">
+  <link rel="canonical" href="https://og2.b16.dev/companion.html">
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to content</a>
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="37" height="36" viewBox="0 0 37 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 22 16 7l14 6-6 16-18-7 24-9M16 7l8 22"/>
+        <g fill="#12362c"><circle cx="6" cy="22" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="30" cy="13" r="4"/><circle cx="24" cy="29" r="3"/></g>
+      </svg>
+      Obsidian G2
+    </a>
+    <span>User guide</span>
+  </header>
+  <div class="shell">
+    <nav aria-label="Guide">
+    <a href="index.html">Start here</a><a href="install.html">Install and sync</a><a href="companion.html" aria-current="page">Desktop preview</a><a href="setup.html">Other setups</a><a href="reader.html">Reader</a><a href="graph.html">Graph</a><a href="widgets.html">Dashboard</a><a href="privacy.html">Privacy</a><a href="troubleshooting.html">Troubleshooting</a>
+    </nav>
+    <main id="guide">
+      <article><h1 id="desktop-preview">Desktop preview</h1>
+<p>For a launcher on <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a>, automatic sync and offline reading, <a href="install.html">install the beta</a>. This page describes the temporary live preview.</p>
+<p>Open <strong>Obsidian G2.exe</strong> on a Windows x64 PC and scan a one-time code from your iPhone. The PC serves your notes while the window is open. You can use this preview without a Linux server, SSH, Tailscale, Node.js or Python.</p>
+<h2 id="on-your-pc">On your PC</h2>
+<ol>
+<li>Connect your PC and iPhone to the same trusted home network. Ethernet on the PC is fine when both devices are on the same subnet. Pair your glasses with the Even Realities app.</li>
+<li>Open the standalone <strong>Obsidian G2.exe</strong>. This local preview is unsigned. Use a copy you trust and follow your Windows application policy. If Windows asks about network access, allow <strong>Private networks</strong> only.</li>
+<li>Check <strong>Private network</strong>. Choose the adapter connected to your home router. Leave <strong>Open on G2</strong> set to <strong>Reader</strong> to see the folder list, or choose <strong>Graph</strong> or <strong>Folders</strong> to start in a diagram.</li>
+<li>Select <strong>Choose vault and show QR</strong>. Choose the folder containing <code>.obsidian</code>. All eligible Markdown notes in this vault, including root notes and new additions, are in scope. Notes tagged <code>#private</code> are excluded.</li>
+</ol>
+<p><img alt="The companion waiting for a vault selection with Reader selected." class="desktop" src="assets/desktop.png" />
+<em>Your network name and address will differ from the test adapter shown here.</em></p>
+<p>Check the count and use <strong>Review shared notes</strong> before scanning. Stop sharing if the scope is larger than you intended. The first device to use the code gets access, so keep it off shared screens.</p>
+<h2 id="on-your-iphone">On your iPhone</h2>
+<ol>
+<li>Open <strong>Even Hub</strong> in the Even Realities app. Choose <strong>Prototype mode</strong> and use its QR scanner. The iPhone Camera and Widget preview are different scanners. See <a href="https://hub.evenrealities.com/docs/test/local-testing">Even Hub local testing</a>.</li>
+<li>Scan within five minutes. Allow <strong>Local Network</strong> and the requested connection to your PC if prompted. Check for <strong>Phone paired</strong> on the desktop and <strong>My vault</strong> on the phone.</li>
+<li>On <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a>, swipe to a folder, tap to expand it and tap a note. Swipe to read, then double-tap to go back. Use the phone to switch between <a href="reader.html">Reader</a>, <a href="graph.html">Graph</a> and Folders.</li>
+</ol>
+<p><img alt="The companion after pairing with a sample library." class="desktop" src="assets/paired.png" />
+<em>Keep the PC awake, the companion open and the phone in the preview.</em></p>
+<h2 id="refresh-or-disconnect">Refresh or disconnect</h2>
+<p>The PC checks your vault every minute. Select <strong>Check for changes now</strong> after saving a note. The active phone checks for updates roughly every 12 seconds. A changed library can return you to the folder list while it reloads.</p>
+<p>Choose <strong>Stop sharing</strong> or close the window to disconnect. Also close the preview on the phone, since an old screen can remain visible. An idle session ends after 30 minutes without requests. Every session ends within eight hours. Choose the vault again to reconnect.</p>
+<h2 id="if-pairing-stalls">If pairing stalls</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No private adapter</td>
+<td>Connect to home Wi-Fi or Ethernet and choose <strong>Refresh</strong>. Select the home network adapter if you see several.</td>
+</tr>
+<tr>
+<td>No shareable Markdown</td>
+<td>Choose the vault itself. Make sure files are downloaded to the PC and check the <a href="privacy.html#what-is-shared">privacy and size limits</a>.</td>
+</tr>
+<tr>
+<td>No Prototype mode</td>
+<td>Check the <a href="troubleshooting.html#i-cannot-find-the-scanner">scanner instructions</a> and restart the Even Realities app.</td>
+</tr>
+<tr>
+<td>The phone cannot reach the PC</td>
+<td>Check the adapter, private firewall permission and iPhone Local Network access. Guest Wi-Fi can block connections between devices.</td>
+</tr>
+<tr>
+<td>A code expired or the phone closed the preview</td>
+<td>Choose <strong>New QR code</strong> while waiting. Once paired, use <strong>Stop sharing</strong>, choose your vault again and scan the fresh code.</td>
+</tr>
+<tr>
+<td>The phone says it needs a new code</td>
+<td>Scan from the live desktop window. A copied URL or a used code cannot create another session.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-sharing">Before sharing</h2>
+<p>Use a <strong>trusted network only</strong>. Pairing protects note requests and replies. The app page itself loads over local HTTP and someone who can change that traffic could alter it. Keep the code private. Read <a href="privacy.html#desktop-companion">how the companion handles notes</a> before using sensitive data.</p>
+<p>Prototype mode is temporary. It does not install a launcher. For the <a href="widgets.html">installed Files widget</a>, use Automatic sync. The companion never changes an existing mirror or its scheduled updates.</p></article>
+      <div class="pager">
+        <a href="install.html" rel="prev">← Install and sync</a>
+        <a href="setup.html" rel="next">Other setups →</a>
+      </div>
+      <footer>
+        <a class="maker" href="https://b16.dev/">
+          <img src="assets/b16.svg" width="76" height="46" alt="B16">
+          <span>Base Sixteen LLC<small>b16.dev</small></span>
+        </a>
+        <span>Independent app for <a href="https://www.evenrealities.com/smart-glasses">Even Realities G2</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

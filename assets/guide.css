@@ -1,0 +1,70 @@
+* { box-sizing: border-box }
+:root { --ink: #142e28; --muted: #50655e; --green: #05634d; --line: #d1ded7; --wash: #e1f4e8 }
+body { margin: 0; color: var(--ink); background: #fafcf9; font: 17px/1.65 system-ui, sans-serif }
+a { color: var(--green); text-underline-offset: .19em }
+a:hover { text-decoration-thickness: 2px }
+/* Keep the icon beside the final word and render it in offline copies of the guide. */
+a[href^="https://"]::after {
+  content: "";
+  display: inline-block;
+  width: .83em;
+  height: .83em;
+  margin-inline-start: .22em;
+  vertical-align: -.035em;
+  background: currentColor;
+  --external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'%3E%3Cpath d='M6 3H2v11h11v-4M8 8l6-6M9 2h5v5'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask: var(--external);
+  mask: var(--external);
+}
+:focus-visible { outline: 3px solid #008562; outline-offset: 3px }
+.skip { position: absolute; top: -10rem; padding: .5rem; background: white }
+.skip:focus { top: .5rem }
+header, .brand, .pager { display: flex; align-items: center }
+header { padding: 1.15rem max(5vw, (100vw - 68rem)/2); justify-content: space-between; background: #12362c; color: #c4e7d5 }
+header span { font-size: .83rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 630 }
+.brand { font-weight: 700; gap: .75rem; color: white; text-decoration: none; font-size: 1.3rem }
+.brand svg { color: #a4f7bb }
+.shell { display: grid; grid-template-columns: 12.5rem minmax(0, 46rem); gap: clamp(2rem,6vw,6rem); width: min(90%,68rem); margin: 3.5rem auto }
+nav { display: flex; flex-direction: column; gap: .25rem; position: sticky; top: 2rem; align-self: start }
+nav a, .pager a { font-weight: 590; text-decoration: none }
+nav a { font-size: 1rem; padding: .52rem .9rem; border-radius: .55rem; color: var(--muted) }
+nav a[aria-current], nav a:hover { color: var(--green); background: var(--wash) }
+h1,h2,h3 { line-height: 1.16; letter-spacing: -.025em; text-wrap: balance }
+h1 { margin: 0 0 1.2rem; font-size: clamp(2.15rem,5vw,3.1rem) }
+h2 { margin: 2.35rem 0 .85rem; font-size: 1.52rem }
+h3 { margin: 1.7rem 0 .6rem; font-size: 1.2rem }
+article { overflow-wrap: anywhere }
+article > p:first-of-type { color: var(--muted); font-size: 1.16rem }
+li { margin-bottom: .45rem }
+ol,ul { padding-left: 1.45rem }
+li::marker { color: var(--green); font-weight: 700 }
+img { display: block; width: min(100%,576px); height: auto; margin: 1.5rem auto .8rem; border-radius: 1rem; background: black; padding: .8rem }
+img.phone { max-width: 23rem; padding: 0 }
+img.desktop { width: 100%; background: var(--wash); padding: 0; border: 1px solid #cdded5; border-radius: .7rem }
+img + em { display: block; color: var(--muted); text-align: center; font-size: .89rem }
+code { font: .9em/1.5 ui-monospace, Consolas, monospace; color: #145342; background: #e8f0ec; padding: .1em .3em; border-radius: .24em }
+pre { padding: 1rem; border-radius: .6rem; background: #102d24; overflow: auto }
+pre code { color: #d0ffdc; background: none; padding: 0 }
+blockquote { margin: 1.5rem 0; padding: .1rem 1.15rem; border-left: 4px solid #228067; background: var(--wash) }
+table { border-collapse: collapse; font-size: .94em; width: 100% }
+td,th { text-align: left; vertical-align: top; padding: .6rem; border-bottom: 1px solid var(--line) }
+th { background: var(--wash) }
+.pager { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 3rem; gap: .8rem; flex-wrap: wrap }
+.pager [rel=next] { margin-left: auto }
+footer { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line) }
+.maker { display: inline-flex; align-items: center; color: var(--ink); font-weight: 680; font-size: 1rem; line-height: 1.4; text-decoration: none }
+.maker img { margin: 0 .8rem 0 0; width: 76px; height: auto; padding: 0; border-radius: 0; background: transparent }
+.maker small { display: block; color: var(--green); font-weight: 500 }
+.maker:hover small { text-decoration: underline }
+.maker[href]::after { color: var(--green); width: .75em; height: .75em }
+@media (max-width: 760px) {
+  header { padding-block: .9rem }
+  header span { font-size: .69rem }
+  .brand { font-size: 1.12rem; gap: .4rem }
+  .shell { display: block; margin: 1.1rem auto 2.5rem }
+  nav { position: static; flex-direction: row; flex-wrap: wrap; margin: 0 0 1.8rem }
+  nav a { padding: .32rem .57rem; font-size: .91rem }
+  body { font-size: 16px }
+  td,th { padding: .4rem }
+}
+@media print { nav, header, .pager, footer { display: none } .shell { display: block; margin: 0 auto } img, pre { break-inside: avoid } }
